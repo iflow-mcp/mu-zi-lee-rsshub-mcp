@@ -1,10 +1,20 @@
 [project]
-name = "rsshub"
+name = "iflow-mcp_mu-zi-lee-rsshub"
 version = "0.1.0"
-description = "Add your description here"
+description = "RSSHUB MCP Tool - 用于获取和解析RSS源"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.3.0",
 ]
+
+[project.scripts]
+rsshub = "rsshub:mcp.run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rsshub"]
